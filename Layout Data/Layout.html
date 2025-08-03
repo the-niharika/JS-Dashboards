@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="Layout.css"/>
+  <!-- Add Font Awesome CDN in the <head> section -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></head>
+<body>
+
+  <!-- Header Container -->
+  <header class="header-container">
+    <div class="header-content">
+      <div class="logo-box">
+        <div class="logo">
+          <img src="office-image (1).jpg" alt="Company Logo" />
+        </div>
+        <div class="company-name">
+          <span class="astrolite">ASTROLITE</span>
+          <span class="tech">TECH</span>
+          <span class="solutions">SOLUTIONS</span>
+        </div>
+      </div>
+      <nav class="navbar">
+        <a href="#">Home Page</a>
+        <a href="#">Indicators</a>
+        <a href="#" class="active">Dashboard</a>
+        <a href="#">About Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Body Content Container -->
+  <main class="main-container">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-left">
+        <img src="Trading-image.png" alt="Trading Graph"/>
+      </div>
+      <div class="hero-right">
+      <p>
+      Welcome to our platform! Monitor market trends with advanced indicators.
+      Analyze data, make smart decisions, and stay ahead in your trading journey.<br>
+      Our dashboard empowers both novice and experienced traders with real-time insights, actionable analytics, and user-friendly visualization tools.
+      With customizable indicators and dynamic graphs, you can track price movement, volatility, and market strength effectively.
+      Whether you're day trading or investing long-term, our tools help identify potential breakouts and reversals.
+      Gain the confidence to make informed decisions and improve your trading performance consistently.
+      Stay connected, stay strategic, and trade smarter with Astrolite Tech Solutions.
+     </p>
+    </div>
+    </section>
+
+<!-- Indicators Section -->
+<section class="indicators-section">
+  <h2>Indicators</h2>
+
+  <div class="indicator-tabs">
+    <button class="indicator active" style="background-color: #ccff00;">Moving Avg</button>
+    <button class="indicator" style="background-color: #99ff33;">RSI</button>
+    <button class="indicator" style="background-color: #ff3366;">MACD</button>
+    <button class="indicator" style="background-color: #00ccff;">Bollinger</button>
+    <button class="indicator" style="background-color: #9900cc;">Volume</button>
+  </div>
+
+  <div class="indicator-content">
+    <div class="indicator-image">
+      <img src="Moving average-image.png" alt="Indicators Graph" />
+    </div>
+    <div class="indicator-text">
+    <h3 id="indicator-title"></h3>
+    <p id="indicator-description"></p>
+    </div>
+      <button class="demo-btn" onclick="handleDemoClick()"></button>
+    </div>
+  </div>
+</section>
+
+
+<!-- Pricing Plans Section -->
+<section class="pricing-section">
+  <h2 class="pricing-title">Pricing Plans</h2>
+  <div class="plans-wrapper" style="display: flex; gap:100px; justify-content: center;">
+
+    <!-- Basic Plan -->
+    <div class="plan-card" style="background-color: #e0f7fa; padding: 20px; border-radius: 10px; flex: 1; max-width: 300px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+      <div class="plan-header" style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+        <!-- Basic Icon -->
+        <img src="Basic plan-image.png" alt="Basic Icon" width="75px" height="60">
+        <h3 style="margin: 0; color: #007c91;">Basic</h3>
+      </div>
+      <ul class="plan-features" style="list-style: none; padding-left: 0; margin-bottom: 20px; color: #004d40;">
+        <li>Access to 3 Indicators</li>
+        <li>1 Month Historical Data</li>
+        <li>Email Support</li>
+      </ul>
+      <div class="plan-price" style="font-size: 28px; font-weight: bold; color: #007c91;">
+        ₹499<span style="font-size: 14px; font-weight: normal; color: #004d40;"> / month</span>
+      </div>
+      <button class="select-btn" style="margin-top: 15px; background-color: #007c91; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+        Choose Basic
+      </button>
+    </div>
+
+    <!-- Pro Plan -->
+    <div class="plan-card" style="background-color: #fff3e0; padding: 20px; border-radius: 10px; flex: 1; max-width: 300px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+      <div class="plan-header" style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+        <!-- Pro Icon -->
+        <img src="Pro-image.png" alt="Pro Icon" width="75px" height="60">
+        <h3 style="margin: 0; color: #ef6c00;">Pro</h3>
+      </div>
+      <ul class="plan-features" style="list-style: none; padding-left: 0; margin-bottom: 20px; color: #bf360c;">
+        <li>All Indicators & Features</li>
+        <li>Real-Time Alerts</li>
+        <li>API Access</li>
+      </ul>
+      <div class="plan-price" style="font-size: 28px; font-weight: bold; color: #ef6c00;">
+        ₹1499<span style="font-size: 14px; font-weight: normal; color: #bf360c;"> / month</span>
+      </div>
+      <button class="select-btn" style="margin-top: 15px; background-color: #e65100; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+        Choose Pro
+      </button>
+    </div>
+
+    <!-- Premium Plan -->
+    <div class="plan-card" style="background-color: #f3e5f5; padding: 20px; border-radius: 10px; flex: 1; max-width: 300px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+      <div class="plan-header" style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+        <!-- Premium Icon -->
+        <img src="Premium-image.png" alt="Premium Icon" width="100px" height="60">
+        <h3 style="margin: 0; color: #6a1b9a;">Premium</h3>
+      </div>
+      <ul class="plan-features" style="list-style: none; padding-left: 0; margin-bottom: 20px; color: #4a148c;">
+        <li>Unlimited Indicator Access</li>
+        <li>Dedicated Customer Support</li>
+        <li>Advanced Analytics Tools</li>
+      </ul>
+      <div class="plan-price" style="font-size: 28px; font-weight: bold; color: #6a1b9a;">
+        ₹2499<span style="font-size: 14px; font-weight: normal; color: #4a148c;"> / month</span>
+      </div>
+      <button class="select-btn" style="margin-top: 15px; background-color: #6a1b9a; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+        Choose Premium
+      </button>
+    </div>
+  </div>
+</section>
+</main>
+
+  <!-- Footer Section -->
+  <footer class="footer-container">
+    <div class="disclaimer">
+      <strong>Disclaimer:</strong> This platform is for educational purposes only. No financial advice is provided. Trade responsibly.
+    </div>
+  </footer>
+
+  <script src="Layout.js"></script>
+</body>
+</html>

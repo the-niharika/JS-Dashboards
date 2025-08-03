@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Professional Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <img src="image (1).png" alt="">
+  </div>
+  <div class="nav-wrapper">
+  <nav class="nav">
+    <div class="nav-item active" data-tab="home"><i class="fas fa-home"></i> Home</div>
+    <div class="nav-item" data-tab="reports"><i class="fas fa-file-alt"></i> Reports</div>
+    <div class="nav-item" data-tab="sales"><i class="fas fa-chart-line"></i> Sales</div>
+    <div class="nav-item" data-tab="inventory"><i class="fas fa-boxes"></i> Inventory</div>
+    <div class="nav-item" data-tab="customers"><i class="fas fa-users"></i> Customers</div>
+    <div class="nav-item" data-tab="dealers"><i class="fas fa-car"></i> Dealers</div>
+    <div class="nav-item" data-tab="finance"><i class="fas fa-dollar-sign"></i> Finance</div>
+    <div class="nav-item" data-tab="orders"><i class="fas fa-receipt"></i> Orders</div>
+    <div class="nav-item" data-tab="analytics"><i class="fas fa-chart-pie"></i> Analytics</div>
+    <div class="nav-item" data-tab="settings"><i class="fas fa-cogs"></i> Settings</div>
+    <div class="nav-item" data-tab="notifications"><i class="fas fa-bell"></i> Alerts</div>
+    <div class="nav-item" data-tab="profile"><i class="fas fa-user-circle"></i> Profile</div>
+    <div class="nav-item" data-tab="support"><i class="fas fa-headset"></i> Support</div>
+    <div class="nav-item" data-tab="documents"><i class="fas fa-folder-open"></i> Docs</div>
+    <div class="nav-item" data-tab="logs"><i class="fas fa-clipboard-list"></i> Logs</div>
+  </nav>
+</div>
+
+  <div class="icons">
+    <div class="search-bar">
+      <input type="text" placeholder="Search...">
+      <i class="fas fa-search"></i>
+    </div>
+    <div class="icon">
+      <i class="fas fa-bell"></i>
+      <div class="dropdown-content">
+        <p><i class="fas fa-shopping-cart"></i> New Sales Report Available</p>
+        <p><i class="fas fa-chart-line"></i> Quarterly Sales Up 12%</p>
+        <p><i class="fas fa-rocket"></i> Sales Target Almost Achieved!</p>
+      </div>
+    </div>
+    <div class="icon user-icon">
+  <i class="fas fa-user-circle"></i>
+  <div class="dropdown-content user-dropdown">
+    <p><i class="fas fa-user" style="color:#555;"></i> Niharika</p>
+    <p><i class="fas fa-circle" style="color:green;"></i> Online</p>
+    <p><i class="fas fa-cog" style="color:#1565c0;"></i> Settings</p>
+    <p><i class="fas fa-sign-out-alt" style="color:#d32f2f;"></i> Logout</p>
+  </div>
+</div>
+</div>
+</header>
+
+<main class="main-content">
+
+  <!-- HOME -->
+  <div id="home" class="tab-content active">
+    <div class="welcome-banner">
+    <h2>Welcome to Your Professional Dashboard!</h2>
+    <p>Stay updated with real-time insights and reports at your fingertips.</p>
+  </div>
+
+    <div class="cards">
+      <div class="card"><i class="fas fa-dollar-sign"></i><div><h3>Total Sales</h3><p>$850K</p></div></div>
+      <div class="card"><i class="fas fa-user-plus"></i><div><h3>New Customers</h3><p>320</p></div></div>
+      <div class="card"><i class="fas fa-tasks"></i><div><h3>Pending Orders</h3><p>57</p></div></div>
+      <div class="card"><i class="fas fa-chart-line"></i><div><h3>Growth Rate</h3><p>12%</p></div></div>
+    </div>
+
+    <div class="charts-wrapper">
+      <div style="flex: 2;">
+        <canvas id="homeChart" style="width: 100%; height: 400px;"></canvas>
+      </div>
+      <div style="flex: 1;">
+        <canvas id="homeDoughnut" style="width: 100%; height: 400px;"></canvas>
+      </div>
+    </div>
+<table>
+  <thead>
+    <tr>
+      <th><i class="fas fa-calendar-alt"></i> Month</th>
+      <th><i class="fas fa-shopping-cart"></i> Sales</th>
+      <th><i class="fas fa-dollar-sign"></i> Revenue</th>
+      <th><i class="fas fa-chart-line"></i> Profit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><i class="fas fa-calendar-day"></i> Jan</td><td>120</td><td>$200K</td><td>$50K</td></tr>
+    <tr><td><i class="fas fa-calendar-day"></i> Feb</td><td>150</td><td>$250K</td><td>$65K</td></tr>
+    <tr><td><i class="fas fa-calendar-day"></i> Mar</td><td>170</td><td>$300K</td><td>$80K</td></tr>
+    <tr><td><i class="fas fa-calendar-day"></i> Apr</td><td>200</td><td>$350K</td><td>$95K</td></tr>
+    <tr><td><i class="fas fa-calendar-day"></i> May</td><td>220</td><td>$400K</td><td>$110K</td></tr>
+  </tbody>
+</table>
+</div>
+
+  <!-- REPORTS -->
+  <div id="reports" class="tab-content">
+    <div class="cards">
+      <div class="card"><i class="fas fa-file-alt"></i><div><h3>Annual Report</h3><p>Completed</p></div></div>
+      <div class="card"><i class="fas fa-clipboard-check"></i><div><h3>Audits</h3><p>Pending: 2</p></div></div>
+      <div class="card"><i class="fas fa-calendar-alt"></i><div><h3>Last Updated</h3><p>June 15</p></div></div>
+      <div class="card"><i class="fas fa-shield-alt"></i><div><h3>Compliance</h3><p>98%</p></div></div>
+    </div>
+
+  <table>
+  <thead>
+    <tr>
+      <th><i class="fas fa-file-alt"></i> Report</th>
+      <th><i class="fas fa-tasks"></i> Status</th>
+      <th><i class="fas fa-calendar-check"></i> Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Q1 Financial</td><td>Submitted</td><td>March 10</td></tr>
+    <tr><td>HR Compliance</td><td>Pending</td><td>April 05</td></tr>
+    <tr><td>Inventory Audit</td><td>Completed</td><td>March 30</td></tr>
+    <tr><td>Customer Satisfaction</td><td>Submitted</td><td>May 12</td></tr>
+    <tr><td>Legal Review</td><td>Completed</td><td>June 01</td></tr>
+  </tbody>
+</table>
+</div>
+
+  <!-- SALES -->
+  <div id="sales" class="tab-content">
+    <div class="cards">
+      <div class="card"><i class="fas fa-bullseye"></i><div><h3>Sales Target</h3><p>85%</p></div></div>
+      <div class="card"><i class="fas fa-medal"></i><div><h3>Top Performer</h3><p>Sarah L.</p></div></div>
+      <div class="card"><i class="fas fa-briefcase"></i><div><h3>Deals Closed</h3><p>220</p></div></div>
+      <div class="card"><i class="fas fa-chart-bar"></i><div><h3>Revenue YTD</h3><p>$4.2M</p></div></div>
+    </div>
+
+    <div class="charts-wrapper">
+      <div style="flex: 2;">
+        <canvas id="salesChart" style="width: 100%; height: 400px;"></canvas>
+      </div>
+      <div style="flex: 1;">
+        <canvas id="salesBar" style="width: 100%; height: 400px;"></canvas>
+      </div>
+    </div>
+
+  <table>
+  <thead>
+    <tr>
+      <th><i class="fas fa-map-marker-alt"></i> Region</th>
+      <th><i class="fas fa-cubes"></i> Units Sold</th>
+      <th><i class="fas fa-dollar-sign"></i> Revenue</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>North</td><td>550</td><td>$1.2M</td></tr>
+    <tr><td>South</td><td>430</td><td>$950K</td></tr>
+    <tr><td>East</td><td>610</td><td>$1.4M</td></tr>
+    <tr><td>West</td><td>480</td><td>$1.0M</td></tr>
+    <tr><td>Central</td><td>300</td><td>$600K</td></tr>
+  </tbody>
+</table>
+</div>
+
+  <!-- INVENTORY -->
+  <div id="inventory" class="tab-content">
+    <div class="cards">
+      <div class="card"><i class="fas fa-boxes"></i><div><h3>Total Stock</h3><p>1200 Units</p></div></div>
+      <div class="card"><i class="fas fa-exclamation-triangle"></i><div><h3>Out of Stock</h3><p>15</p></div></div>
+      <div class="card"><i class="fas fa-sync"></i><div><h3>Stock Turnover</h3><p>3.5</p></div></div>
+      <div class="card"><i class="fas fa-search"></i><div><h3>Inspections</h3><p>Monthly</p></div></div>
+    </div>
+
+    <div class="charts-wrapper">
+      <div style="flex: 2;">
+        <canvas id="inventoryChart" style="width: 100%; height: 400px;"></canvas>
+      </div>
+      <div style="flex: 1;">
+        <canvas id="inventoryPie" style="width: 100%; height: 400px;"></canvas>
+      </div>
+    </div>
+
+    <table>
+  <thead>
+    <tr>
+      <th><i class="fas fa-box"></i> Item</th>
+      <th><i class="fas fa-tags"></i> Category</th>
+      <th><i class="fas fa-warehouse"></i> Stock</th>
+      <th><i class="fas fa-info-circle"></i> Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Product A</td><td>Electronics</td><td>300</td><td>Available</td></tr>
+    <tr><td>Product B</td><td>Furniture</td><td>150</td><td>Available</td></tr>
+    <tr><td>Product C</td><td>Accessories</td><td>90</td><td>Low Stock</td></tr>
+    <tr><td>Product D</td><td>Hardware</td><td>600</td><td>Available</td></tr>
+    <tr><td>Product E</td><td>Software</td><td>60</td><td>Critical</td></tr>
+  </tbody>
+</table>
+</div>
+
+  <!-- CUSTOMERS -->
+  <div id="customers" class="tab-content">
+    <div class="cards">
+      <div class="card"><i class="fas fa-users"></i><div><h3>Active Customers</h3><p>980</p></div></div>
+      <div class="card"><i class="fas fa-user-plus"></i><div><h3>New Signups</h3><p>60</p></div></div>
+      <div class="card"><i class="fas fa-envelope"></i><div><h3>Newsletter Subscribed</h3><p>430</p></div></div>
+      <div class="card"><i class="fas fa-star"></i><div><h3>VIP Customers</h3><p>45</p></div></div>
+    </div>
+
+    <table>
+  <thead>
+    <tr>
+      <th><i class="fas fa-user"></i> Customer</th>
+      <th><i class="fas fa-globe"></i> Country</th>
+      <th><i class="fas fa-shopping-bag"></i> Last Purchase</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>John Doe</td><td>USA</td><td>June 12</td></tr>
+    <tr><td>Jane Smith</td><td>Canada</td><td>June 10</td></tr>
+    <tr><td>William K.</td><td>Germany</td><td>June 8</td></tr>
+    <tr><td>Emily R.</td><td>UK</td><td>June 5</td></tr>
+    <tr><td>David P.</td><td>India</td><td>June 3</td></tr>
+  </tbody>
+</table>
+</div>
+
+  <!-- DEALERS -->
+  <div id="dealers" class="tab-content">
+    <div class="cards">
+      <div class="card"><i class="fas fa-car"></i><div><h3>Total Dealers</h3><p>75</p></div></div>
+      <div class="card"><i class="fas fa-map-marker-alt"></i><div><h3>Top Region</h3><p>North Zone</p></div></div>
+      <div class="card"><i class="fas fa-calendar-check"></i><div><h3>Last Deal Signed</h3><p>June 10</p></div></div>
+      <div class="card"><i class="fas fa-handshake"></i><div><h3>Key Partner</h3><p>AutoWorld</p></div></div>
+    </div>
+
+    <table>
+  <thead>
+    <tr>
+      <th><i class="fas fa-car"></i> Dealer</th>
+      <th><i class="fas fa-map"></i> Region</th>
+      <th><i class="fas fa-toggle-on"></i> Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>AutoWorld</td><td>North</td><td>Active</td></tr>
+    <tr><td>SpeedMotors</td><td>West</td><td>Active</td></tr>
+    <tr><td>CarHub</td><td>South</td><td>Inactive</td></tr>
+    <tr><td>RoadKings</td><td>East</td><td>Active</td></tr>
+    <tr><td>DriveZone</td><td>Central</td><td>Active</td></tr>
+  </tbody>
+</table>
+</div>
+
+  <!-- FINANCE -->
+  <div id="finance" class="tab-content">
+    <div class="cards">
+      <div class="card"><i class="fas fa-sack-dollar"></i><div><h3>Total Revenue</h3><p>$8.4M</p></div></div>
+      <div class="card"><i class="fas fa-credit-card"></i><div><h3>Outstanding Loans</h3><p>$1.2M</p></div></div>
+      <div class="card"><i class="fas fa-chart-line"></i><div><h3>Profit Margin</h3><p>24%</p></div></div>
+      <div class="card"><i class="fas fa-piggy-bank"></i><div><h3>Reserves</h3><p>$3.1M</p></div></div>
+    </div>
+
+    <table>
+  <thead>
+    <tr>
+      <th><i class="fas fa-file-invoice-dollar"></i> Type</th>
+      <th><i class="fas fa-money-bill-wave"></i> Amount</th>
+      <th><i class="fas fa-info-circle"></i> Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Loans</td><td>$220K</td><td>Cleared</td></tr>
+    <tr><td>Pending Revenue</td><td>$55K</td><td>Pending</td></tr>
+    <tr><td>Expenses</td><td>$1.1M</td><td>Paid</td></tr>
+    <tr><td>Dividends</td><td>$350K</td><td>Paid</td></tr>
+    <tr><td>Taxes</td><td>$500K</td><td>Filed</td></tr>
+  </tbody>
+</table>
+</div>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>

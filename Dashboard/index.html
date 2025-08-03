@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aurora Dashboard</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+.chart-container {
+  width: 100%;
+  max-width: 600px; /* Controls max size */
+  margin: 0 auto;   /* Center alignment */
+  padding: 1rem 0;
+}
+
+.chart-container canvas {
+  width: 100% !important;
+  height: auto !important;
+}
+
+.content-section {
+  transition: all 0.4s ease;
+}
+
+  </style>
+</head>
+<body>
+  <div class="dashboard-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="image (1).png" alt="Dashboard Logo" class="company-logo">
+      </div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="#" class="nav-link active" data-section="home"><i class="fas fa-home icon"></i> <span class="text">Home</span></a></li>
+          <li><a href="#" class="nav-link" data-section="dashboard"><i class="fas fa-chart-line icon"></i> <span class="text">Dashboard</span></a></li>
+          <li><a href="#" class="nav-link" data-section="settings"><i class="fas fa-cog icon"></i> <span class="text">Settings</span></a></li>
+          <li><a href="#" class="nav-link" data-section="help"><i class="fas fa-question-circle icon"></i> <span class="text">Help</span></a></li>
+          <li><a href="#" class="nav-link logout-link" data-section="logout"><i class="fas fa-sign-out-alt icon"></i> <span class="text">Logout</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- HOME Section -->
+      <section id="home" class="content-section active" style="display: block; opacity: 1; transform: translateY(0);">
+        <header class="dashboard-header">
+          <div class="header-left">
+            <span class="greeting">Welcome, <span class="username-highlight">Niharika</span></span>
+            <p class="subtitle">Astrolite, The Future begins here...</p>
+          </div>
+          <div class="header-right">
+            <div class="search-box">
+              <input type="text" placeholder="Search data..." class="search-input">
+              <button class="search-btn" aria-label="Search">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+            <button class="header-icon globe-icon" aria-label="Language">
+              <i class="fas fa-globe"></i>
+            </button>
+            <button class="header-icon notification-icon" aria-label="Notifications">
+              <i class="fas fa-bell"></i>
+            </button>
+            <div class="user-dropdown">
+              <div class="user-toggle user-info">
+                <img src="User image.png" alt="User" class="user-avatar" />
+                <span class="user-name">Niharika</span>
+                <span>▾</span>
+              </div>
+              <div class="dropdown-menu">
+                <a href="#">Profile</a>
+                <a href="#">Settings</a>
+                <a href="#">Logout</a>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="summary-cards-grid">
+          <div class="card summary-card">
+            <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+            <div class="card-content">
+              <div class="card-title">Active Assets</div>
+              <div class="card-value">4,520</div>
+              <div class="card-meta">Deployed Globally</div>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+            <div class="card-content">
+              <div class="card-title">Threat Level</div>
+              <div class="card-value text-warning">Elevated</div>
+              <div class="card-meta">Last Scan: 10 mins ago</div>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <div class="card-icon"><i class="fas fa-fingerprint"></i></div>
+            <div class="card-content">
+              <div class="card-title">Authorized Access</div>
+              <div class="card-value text-success">99.8%</div>
+              <div class="card-meta">No Anomalies</div>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <div class="card-icon"><i class="fas fa-satellite-dish"></i></div>
+            <div class="card-content">
+              <div class="card-title">Secure Connections</div>
+              <div class="card-value">765</div>
+              <div class="card-meta">Real-time Encrypted</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="chart-panels-grid">
+          <div class="card chart-panel main-chart-panel">
+            <div class="card-header">
+              <h2>Operational Analytics</h2>
+              <select class="timeframe-select">
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+                <option value="quarterly">Quarterly</option>
+              </select>
+            </div>
+            <div class="chart-placeholder">
+              <canvas id="barChart"></canvas>
+            </div>
+          </div>
+          <div class="card chart-panel mini-chart-panel">
+            <div class="card-header">
+              <h3>Resource Allocation</h3>
+            </div>
+            <div class="chart-placeholder">
+              <canvas id="doughnutChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <section class="data-panels-grid">
+          <div class="card recent-logs-panel">
+            <div class="card-header">
+              <h3>Recent Logs</h3>
+              <a href="#" class="view-all">View All</a>
+            </div>
+            <ul class="log-list">
+              <li><span class="log-icon text-success"><i class="fas fa-check-circle"></i></span> [04:20:15] Data Stream Encrypted: Alpha-7</li>
+              <li><span class="log-icon text-info"><i class="fas fa-link"></i></span> [04:18:30] Connection Established: Node-Beta</li>
+              <li><span class="log-icon text-warning"><i class="fas fa-exclamation-triangle"></i></span> [04:15:02] Unauthorized Access Attempt: IP 192.168.1.100</li>
+              <li><span class="log-icon text-danger"><i class="fas fa-xmark-circle"></i></span> [04:12:45] System Integrity Check Failed: Unit-Gamma</li>
+              <li><span class="log-icon text-info"><i class="fas fa-arrow-up"></i></span> [04:10:00] Software Update Initiated: Version 3.1.2</li>
+            </ul>
+          </div>
+          <div class="card alerts-panel">
+            <div class="card-header">
+              <h3>Critical Alerts</h3>
+              <a href="#" class="view-all">Resolve All</a>
+            </div>
+            <ul class="alert-list">
+              <li class="unread"><span class="alert-icon text-danger"><i class="fas fa-bell"></i></span> Critical: Firewall Breach Detected!</li>
+              <li><span class="alert-icon text-warning"><i class="fas fa-server"></i></span> Server A-3 Response Time High</li>
+              <li><span class="alert-icon text-danger"><i class="fas fa-lock"></i></span> Encryption Key Mismatch: Sector 4</li>
+              <li><span class="alert-icon text-info"><i class="fas fa-bug"></i></span> Minor Glitch in Sensor Array</li>
+            </ul>
+          </div>
+        </section>
+      </section>
+
+      <!-- DASHBOARD Section -->
+<section id="dashboard" class="content-section" style="display: none; opacity: 0; transform: translateY(10px);">
+  <h2 class="section-title">Analytics Dashboard</h2>
+  <div class="dashboard-overview">
+    <div class="kpi-card">
+      <h3>Total Users</h3>
+      <p>7,845</p>
+    </div>
+    <div class="kpi-card">
+      <h3>Active Sessions</h3>
+      <p>412</p>
+    </div>
+    <div class="kpi-card">
+      <h3>Monthly Growth</h3>
+      <p class="text-success">+12.3%</p>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <h3>User Engagement</h3>
+    <canvas id="lineChart"></canvas>
+  </div>
+</section>
+
+<!-- SETTINGS Section -->
+<section id="settings" class="content-section" style="display: none; opacity: 0; transform: translateY(10px);">
+  <h2 class="section-title">Settings</h2>
+  <form class="settings-form">
+    <label>
+      Dark Mode:
+      <select>
+        <option>Enabled</option>
+        <option selected>Disabled</option>
+      </select>
+    </label>
+    <label>
+      Language:
+      <select>
+        <option>English</option>
+        <option>Hindi</option>
+        <option>Spanish</option>
+      </select>
+    </label>
+    <label>
+      Update Email:
+      <input type="email" placeholder="Enter new email" />
+    </label>
+    <label>
+      Change Password:
+      <input type="password" placeholder="Enter new password" />
+    </label>
+    <button type="submit" class="save-btn">Save Changes</button>
+  </form>
+</section>
+
+<!-- HELP Section -->
+<section id="help" class="content-section" style="display: none; opacity: 0; transform: translateY(10px);">
+  <h2 class="section-title">Help & Support</h2>
+  <div class="faq-section">
+    <details>
+      <summary>How to reset my password?</summary>
+      <p>Go to settings and update your password securely.</p>
+    </details>
+    <details>
+      <summary>How to change language?</summary>
+      <p>Use the language selector under settings.</p>
+    </details>
+    <details>
+      <summary>Contact support?</summary>
+      <p>Email us at support@aurora.ai or click the support icon.</p>
+    </details>
+  </div>
+</section>
+
+<!-- LOGOUT Section -->
+<section id="logout" class="content-section" style="display: none; opacity: 0; transform: translateY(10px);">
+  <div class="logout-panel">
+    <h2>Are you sure you want to logout?</h2>
+    <p>You will be redirected to the login screen.</p>
+    <button class="logout-btn">Confirm Logout</button>
+  </div>
+</section>
+</main>
+</div>
+
+  <!-- Charts Script -->
+  <!-- Charts Script -->
+<script>
+  // Bar Chart for Operational Analytics
+  const barChartCtx = document.getElementById('barChart').getContext('2d');
+  new Chart(barChartCtx, {
+    type: 'bar',
+    data: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+      datasets: [{
+        label: 'Performance Score',
+        data: [85, 90, 88, 92, 87, 91],
+        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+        borderRadius: 8,
+        barThickness: 30 // Reduced thickness
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: true }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          title: { display: true, text: 'Score (%)' }
+        },
+        x: {
+          title: { display: true, text: 'Month' }
+        }
+      }
+    }
+  });
+
+  // Doughnut Chart for Resource Allocation
+  const doughnutChartCtx = document.getElementById('doughnutChart').getContext('2d');
+  new Chart(doughnutChartCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Compute', 'Network', 'Storage', 'Security'],
+      datasets: [{
+        data: [30, 25, 25, 20],
+        backgroundColor: [
+          'rgba(255, 99, 132, 0.7)',
+          'rgba(255, 206, 86, 0.7)',
+          'rgba(75, 192, 192, 0.7)',
+          'rgba(153, 102, 255, 0.7)'
+        ],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+
+  // Dashboard Line Chart
+  const lineCtx = document.getElementById('lineChart');
+  if (lineCtx) {
+    new Chart(lineCtx, {
+      type: 'line',
+      data: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        datasets: [{
+          label: 'Active Users',
+          data: [120, 190, 300, 250, 220, 260],
+          borderColor: '#42a5f5',
+          backgroundColor: 'rgba(66,165,245,0.2)',
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: true },
+          tooltip: { enabled: true }
+        },
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+  }
+</script>
+
+
+  <!-- Custom dashboard logic -->
+  <script src="Dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Astrolite HRMS Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo"><img src="image (1).png"></div>
+    <ul class="nav">
+        <li data-content="home"><i class="fa fa-home"></i> Home</li>
+        <li data-content="dashboard"><i class="fa fa-chart-line"></i> Dashboard</li>
+        <li data-content="reports"><i class="fa fa-file-alt"></i> Analytical Reports</li>
+        <li data-content="settings"><i class="fa fa-cog"></i> Settings</li>
+        <li data-content="logout"><i class="fa fa-sign-out-alt"></i> Logout</li>
+    </ul>
+</div>
+
+<div class="main-content">
+    <div class="header" id="header">
+        <div class="header-text">
+            <div class="welcome">Welcome, Astrolite</div>
+            <p class="sub-title">Manage Employees, Projects & Performance Analytics</p>
+        </div>
+    <div class="icons">
+    <div class="icon-item" onclick="toggleDropdown('mail-dropdown')">
+        <i class="fa fa-envelope email-icon"></i>
+        <div id="mail-dropdown" class="dropdown mail-dropdown">
+            <p>No new mails</p>
+        </div>
+    </div>
+
+    <div class="icon-item" onclick="toggleDropdown('bell-dropdown')">
+        <i class="fa fa-bell bell-icon"></i>
+        <div id="bell-dropdown" class="dropdown bell-dropdown">
+            <p>No new notifications</p>
+        </div>
+    </div>
+
+    <div class="user-wrapper" onclick="toggleDropdown('userDropdown')">
+    <div class="user-menu">
+        <i class="fa fa-user user-icon"></i>
+    </div>
+    <div class="dropdown user-dropdown" id="userDropdown">
+        <a href="#"><i class="fa fa-id-card"></i> Profile</a>
+        <a href="#"><i class="fa fa-cog"></i> Settings</a>
+        <a href="#"><i class="fa fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+</div>
+</div>
+    <div id="content-area" class="content-area">
+        <div id="reports-content" class="report-container" style="display: none;"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

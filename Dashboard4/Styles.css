@@ -1,0 +1,557 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+:root {
+    --primary-bg: #0A0F2D;
+    --sidebar-bg: #101744;
+    --card-bg: #1C234D;
+    --text-primary: #FFFFFF;
+    --text-secondary: #A0AEC0;
+    --active-nav-bg: #2A305A;
+    --active-nav-text-icon: #5D9CEC;
+
+    --icon-dashboard: #5D9CEC;
+    --icon-history: #A76DD5;
+    --icon-profile: #62BCEF;
+    --icon-settings: #20C997;
+    --icon-blocked: #F5A623;
+    --icon-help: #57A0D3;
+    --icon-logout: #F7718A;
+
+    --accent-green: #28A745;
+    --accent-orange: #FD7E14;
+    --accent-red: #DC3545;
+    --chart-line-orange: #FFA500;
+
+    --border-color: #2D3748;
+    --gold-color: #FFD700; /* Gold color variable */
+    --button-action-bg: #252B55;
+    --input-bg: #1A203A;
+}
+
+/* --- Hiding Scrollbars --- */
+/* For Webkit browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+/* For Firefox */
+html, body, .main-content {
+    scrollbar-width: none; /* Hide scrollbar for Firefox */
+    -ms-overflow-style: none;  /* Hide scrollbar for IE and Edge */
+}
+/* --- End Hiding Scrollbars --- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--primary-bg);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 95vh;
+    padding: 20px; /* Simulates overall page padding for the centered container */
+}
+.dashboard-container {
+    display: flex;
+    width: 100%;
+    max-width: 1400px;
+    height: calc(100vh - 40px);
+    background-color: var(--primary-bg, #f3f4f6);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-wrapper {
+    display: flex;
+    position: relative;
+}
+
+/* Sidebar */
+.sidebar {
+    position: relative;
+    width: 260px;
+    background-color: var(--sidebar-bg, #1f2937);
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    color: var(--text-secondary, #d1d5db);
+    overflow-y: auto;
+    align-items: center;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px; /* Reduced margin-bottom for header */
+    width: 100%;
+}
+
+.sidebar-header img {
+    width: 150px;
+    height: auto;
+}
+
+.sidebar-nav ul,
+.sidebar-footer ul {
+    list-style: none;
+    padding-left: 0;
+    width: 100%;
+    text-align: center;
+}
+
+.sidebar-nav ul li,
+.sidebar-footer ul li {
+    margin-bottom: 10px; /* Significantly reduced space between list items */
+}
+
+.sidebar-nav ul li a,
+.sidebar-footer ul li a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color:  white;
+    padding: 8px 0; /* Reduced padding for the anchor link */
+    font-size: 1.1rem; /* Increased text size */
+    border-radius: 10px;
+    cursor: default; /* Prevents pointer click effect */
+}
+
+/* Icons above the text */
+.sidebar-nav ul li a img,
+.sidebar-footer ul li a img {
+    width: 90%; /* Keeping width as is, as it's already quite large */
+    height: 55px; /* Slightly increased icon height */
+    object-fit: contain;
+    margin-bottom: 5px; /* Reduced space between icon and text */
+    filter: none; /* Keep original colors */
+}
+
+/* Sidebar footer aligned at the bottom */
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 15px; /* Reduced padding-top for footer */
+}
+
+/* Specific Sidebar Icon Colors */
+.sidebar-nav ul li.active:nth-child(1) a i { color: var(--icon-dashboard); }
+.sidebar-nav ul li:nth-child(2) a i { color: var(--icon-history); }
+.sidebar-nav ul li:nth-child(3) a i { color: var(--icon-profile); }
+.sidebar-nav ul li:nth-child(4) a i { color: var(--icon-settings); }
+.sidebar-nav ul li:nth-child(5) a i { color: var(--icon-blocked); }
+
+.sidebar-nav ul li:not(.active):nth-child(2) a:hover i { color: var(--text-primary); }
+.sidebar-nav ul li:not(.active):nth-child(3) a:hover i { color: var(--text-primary); }
+.sidebar-nav ul li:not(.active):nth-child(4) a:hover i { color: var(--text-primary); }
+.sidebar-nav ul li:not(.active):nth-child(5) a:hover i { color: var(--text-primary); }
+
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.sidebar-footer ul li:nth-child(1) a i { color: var(--icon-help); }
+.sidebar-footer ul li:nth-child(2) a i { color: var(--icon-logout); }
+
+.sidebar-footer ul li:nth-child(1).active a i, .sidebar-footer ul li:nth-child(1) a:hover i { color: var(--text-primary); }
+.sidebar-footer ul li:nth-child(2).active a i, .sidebar-footer ul li:nth-child(2) a:hover i { color: var(--text-primary); }
+
+
+/* Main Content */
+.main-content {
+    flex-grow: 1;
+    padding: 25px 30px;
+    overflow-y: auto;
+    background-color: var(--primary-bg);
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.welcome-message h1 {
+    font-size: 1.8em;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.welcome-message p {
+    font-size: 0.9em;
+    color: var(--text-secondary);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.header-actions > i {
+    font-size: 1.3em;
+    margin-left: 25px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    margin-left: 25px;
+    cursor: pointer;
+}
+
+.user-profile img {
+    display: none;
+}
+.user-profile .profile-icon {
+    font-size: 2.5em;
+    color: var(--text-primary);
+    margin-right: 15px;
+}
+
+.user-profile span {
+    font-size: 0.9em;
+    color: var(--text-primary);
+    margin-right: 8px;
+}
+.user-profile .fa-chevron-down {
+    font-size: 0.8em;
+    color: var(--text-secondary);
+}
+
+/* --- Summary Cards (Combined with Single Border and Preserved Vertical Lines) --- */
+.summary-cards {
+    background-color: var(--card-bg); /* New: Background color for the combined block */
+    border: 2px solid rgb(142, 141, 141); /* New: Single border for the combined block */
+    border-radius: 10px; /* New: Border radius for the combined block */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* New: Box shadow for the combined block */
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0; /* Changed: Removed gap to combine cards */
+    margin-bottom: 30px;
+    overflow: visible;
+    position: relative;
+    padding-left: 0; /* Ensure no extra padding from previous requests */
+}
+
+.card {
+    background-color:rgb(63, 70, 61);/* Changed: Inherit background from parent to combine seamlessly */
+    padding: 25px 20px;
+    border-radius: 0; /* Changed: Removed individual card border-radius */
+    box-shadow: none; /* Changed: Removed individual card box-shadow */
+    border: none; /* Ensure no individual card border */
+
+    /* Center text horizontally and vertically (kept) */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    /* Change text color to gold (kept) */
+    color: var(--gold-color);
+    position: relative; /* Needed for positioning pseudo-elements */
+}
+
+/* --- Shorter Vertical Lines Between Cards (Adjusted) --- */
+.card:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 50%; /* Center the line vertically */
+    right: 0; /* Adjusted: Positioned exactly at the right edge of the card */
+    transform: translateY(-50%); /* Adjust for vertical centering */
+    width: 2px; /* Thickness of the vertical line */
+    height: 60%; /* Shorter line height */
+    background-color: var(--gold-color); /* Gold color for the line */
+    z-index: 1; /* Ensure line is above other content if needed */
+}
+
+/* --- End Summary Cards changes --- */
+
+
+.card h2 {
+    font-size: 2.3em;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: inherit; /* Inherit color from .card */
+}
+
+.card p {
+    font-size: 0.9em;
+    color: inherit; /* Inherit color from .card */
+}
+
+/* Analytics Section */
+.analytics-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.monthly-analytics, .status-overview {
+    background-color: var(--card-bg);
+    padding: 25px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 2px solid rgb(142, 141, 141); /* NEW: Border for chart containers */
+}
+
+.analytics-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.analytics-header h3 {
+    font-size: 1.2em;
+    font-weight: 500;
+    color: rgb(14, 153, 200);
+}
+
+.dropdown {
+    background-color: var(--input-bg);
+    color: var(--gold-color);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.85em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.dropdown i {
+    margin-left: 8px;
+}
+
+#monthlyAnalyticsChart, #statusOverviewChart {
+    width: 100% !important;
+    height: 250px !important;
+}
+
+.status-overview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.status-overview .analytics-header {
+    width: 100%;
+}
+#statusOverviewChart {
+    max-height: 180px !important;
+    margin-bottom: 15px;
+}
+.chart-legend {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+    padding: 0 10px;
+    font-size: 0.8em;
+    color: rgb(14, 153, 200);
+}
+.chart-legend div {
+    display: flex;
+    align-items: center;
+    margin: 0 5px;
+}
+.legend-color {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 8px;
+}
+.legend-color.approved { background-color: var(--accent-green); color:green; }
+.legend-color.pending { background-color: var(--gold-color); color:var(--gold-color); }
+.legend-color.rejected { background-color: var(--accent-red); color:red; }
+
+/* Recents Section */
+.recents-section {
+    border: 2px solid rgb(142, 141, 141) ;
+    background-color: var(--card-bg);
+    padding: 25px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.recents-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.recents-header h3 {
+    font-size: 1.2em;
+    font-weight: 500;
+    color: rgb(14, 153, 200);
+}
+
+.recents-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--gold-color);
+    border-bottom: 2px solid rgb(142, 141, 141) ; /* NEW: Horizontal line at the end of the table */
+}
+
+.recents-table th, .recents-table td {
+    padding: 12px 10px;
+    text-align: left;
+    font-size: 0.85em;
+    border-bottom: 3px solid white;
+}
+
+.recents-table th {
+    font-weight: 500;
+    color: rgb(14, 153, 200);
+}
+.recents-table tbody tr:hover {
+    background-color: var(--active-nav-bg);
+}
+.recents-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.status-pill {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.75em;
+    font-weight: 500;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.status-pill.approved { background-color: var(--accent-green); }
+
+.action-btn {
+    background-color: var(--button-action-bg);
+    color: var(--gold-color);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+}
+.action-btn:hover {
+    color: var(--text-primary);
+}
+
+/* Tablet-like responsiveness */
+@media (max-width: 768px) {
+    body {
+        padding: 0;
+    }
+    .dashboard-container {
+        flex-direction: column;
+        height: auto;
+        border-radius: 0;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 15px;
+        border-radius: 0;
+        overflow-y: visible;
+    }
+    .sidebar-header img {
+        max-width: 120px;
+    }
+    .sidebar-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+    .sidebar-nav ul li {
+        margin: 5px;
+    }
+    .sidebar-nav ul li a {
+        padding: 10px;
+    }
+    .sidebar-nav ul li a i {
+        font-size: 1.1em;
+        margin-right: 10px;
+        width: 20px;
+    }
+    .sidebar-footer ul {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+    .sidebar-footer ul li {
+        margin: 5px;
+    }
+
+
+    .main-content {
+        padding: 15px;
+    }
+    .analytics-section {
+        grid-template-columns: 1fr;
+    }
+    .header-actions .user-profile span,
+    .header-actions .user-profile i:last-of-type {
+        display: none;
+    }
+    .summary-cards {
+        grid-template-columns: 1fr; /* Stack cards vertically on mobile */
+        gap: 0; /* Keep gap at 0 for combined look */
+        padding-left: 0;
+        /* Mobile: Ensure the combined border and shadow are still applied to the container */
+        border: 1px solid var(--gold-color);
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        background-color: var(--card-bg);
+    }
+    .card {
+        border-radius: 0; /* No individual border radius */
+        box-shadow: none; /* No individual shadow */
+        border: none; /* No individual border */
+        /* On mobile, only the last card should not have a bottom line, others should have it to separate vertically */
+    }
+    /* Lines on mobile: Now they should be horizontal lines between the stacked cards */
+    .card:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        bottom: 0; /* Position at the bottom of the card */
+        left: 50%; /* Center horizontally */
+        transform: translateX(-50%); /* Adjust for horizontal centering */
+        height: 2px; /* Thickness of the horizontal line */
+        width: 60%; /* Shorter line width */
+        background-color: var(--gold-color);
+        z-index: 1;
+        right: auto; /* Reset right positioning */
+        top: auto; /* Reset top positioning */
+    }
+
+
+    .card h2 {
+        font-size: 1.8em;
+    }
+    .card p {
+        font-size: 0.8em;
+    }
+    .recents-table th, .recents-table td {
+        font-size: 0.75em;
+        padding: 8px 5px;
+    }
+    .status-pill {
+        font-size: 0.7em;
+        padding: 4px 8px;
+    }
+}

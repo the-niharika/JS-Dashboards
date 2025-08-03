@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="Styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="dashboard-container">
+  <div class="sidebar-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="ATS.png">
+      </div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li class="active"><a href="#"><img src="dashboard-3d-render-icon-png.webp"> Dashboard</a></li>
+          <li><a href="#"><img src="clock image.jpg"> History</a></li>
+          <li><a href="#"><img src="Profiles-icon.png"> Profile</a></li>
+          <li><a href="#"><img src="Settings-icon.png"> Settings</a></li>
+          <li><a href="#"><img src="Blocked-icons.png"> Blocked Cases</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <ul>
+          <li><a href="#"><img src="help-image.png"> Help Centre</a></li>
+          <li><a href="#" style="color:red"><img src="logout-image.png"> Log out</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+    
+        <main class="main-content">
+            <header class="main-header">
+                <div class="welcome-message">
+                    <h1>Welcome Back, USERNAME</h1>
+                    <p>Here is the information about all Documents</p>
+                </div>
+                <hr>
+                <div class="header-actions">
+                    <i class="fas fa-search"></i>
+                    <i class="fas fa-bell"></i>
+                <div class="user-profile">
+                    <i class="fas fa-user-circle profile-icon"></i> <span>USERNAME</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+            </header>
+
+            <section class="summary-cards">
+                <div class="card">
+                    <h2>550</h2>
+                    <p>Total Verifications</p>
+                </div>
+                <div class="card">
+                    <h2>420</h2>
+                    <p>Total Approved</p>
+                </div>
+                <div class="card">
+                    <h2>97</h2>
+                    <p>Pending Cases</p>
+                </div>
+                <div class="card">
+                    <h2>33</h2>
+                    <p>Rejected cases</p>
+                </div>
+            </section>
+
+            <section class="analytics-section">
+                <div class="monthly-analytics">
+                    <div class="analytics-header">
+                        <h3>Monthly Analytics</h3>
+                        <div class="dropdown">
+                            <span>Monthly</span> <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <canvas id="monthlyAnalyticsChart"></canvas>
+                </div>
+                <div class="status-overview">
+                     <div class="analytics-header">
+                        <h3>Status Overview</h3>
+                     </div>
+                    <canvas id="statusOverviewChart"></canvas>
+                    <div class="chart-legend">
+                        <div style="color:green"><span class="legend-color approved"></span> Approved</div>
+                        <div style="color:gold"><span class="legend-color pending"></span> Pending</div>
+                        <div style="color:red"><span class="legend-color rejected"></span> Rejected</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="recents-section">
+                <div class="recents-header">
+                    <h3>Recents</h3>
+                    <div class="dropdown">
+                        <span>Monthly</span> <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <table class="recents-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Customer Name</th>
+                            <th>Location</th>
+                            <th>Years of Experience</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>#XYZ004</td>
+                            <td>May 20, 2025</td>
+                            <td>Subbarao</td>
+                            <td>Hyderabad</td>
+                            <td>3</td>
+                            <td><span class="status-pill approved">Approved</span></td>
+                            <td><button class="action-btn">...</button></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td><span></span></td>
+                            <td></td>
+                        </tr>
+                        </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+    <script src="Dashboard.js"></script></body>
+</html>
+

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Employee Services</title>
+</head>
+<body>
+<style>
+.body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    height:100vh;
+}
+
+.container {
+    display: flex;
+    width:100%;
+}
+
+.sidebar {
+    width:300px;
+    height:100vh;
+    background-color:lightskyblue;
+    border:2px solid black;
+    padding:20px;
+    display:flex;
+    flex-direction: column;
+    gap:10px;
+}
+
+.sidebar button {
+    background-color:rgb(23, 182, 235);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    color:black;
+    padding:15px;
+    text-align:left;
+    cursor:pointer;
+    font-size:16px;
+    width:100%;
+}
+
+.sidebar button:hover {
+    background-color:rgb(23, 182, 235);
+}
+
+.main-content {
+    background-color:white;
+    border:2px solid black;
+    width:75%;
+    display:flex;
+    flex-direction: column;
+}
+
+.header {
+    border:2px solid black;
+    background-color:lightskyblue;
+    margin:2px;
+    padding:15px;
+    font-size:40px;
+    color:black;
+    font-weight:bold;
+    text-align:center;
+
+}
+</style>
+	<div class="container">
+		<div class="sidebar">
+			<button onclick="location.href='attendance.html'">Employee Attendance</button>
+			<button onclick="location.href='assets.html'">Employee Assets</button>
+			<button onclick="location.href='leaves.html'">Employee Leaves</button>
+			<button onclick="location.href='history.html'">Employee History</button>
+		</div>
+	    <div class="main-content">
+		<div class="header">EMPLOYEE SERVICES</div>
+        <div class="body-content"></div>
+		</div>
+    </div>
+</body>
+</html>
